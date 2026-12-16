@@ -30,7 +30,8 @@
         <a href="#contact">تماس با ما</a>
         <div class="drawer-footer">
           <a class="btn btn-primary" href="#contact">ثبت‌نام در کلاس‌ها <span aria-hidden="true">←</span></a>
-          <a class="drawer-phone latin-strong" href="tel:02100000000" dir="ltr">021-00000000 · تماس</a>
+          <a class="drawer-phone" href="tel:+982156353085" aria-label="تماس با تلفن ثابت ۰۲۱-۵۶۳۵۳۰۸۵"><span>تلفن ثابت</span><span class="latin-strong" dir="ltr">۰۲۱-۵۶۳۵۳۰۸۵</span></a>
+          <a class="drawer-phone" href="tel:+989388284021" aria-label="تماس با موبایل ۰۹۳۸-۸۲۸-۴۰۲۱"><span>موبایل</span><span class="latin-strong" dir="ltr">۰۹۳۸-۸۲۸-۴۰۲۱</span></a>
         </div>
       </nav>
     </div>
@@ -219,7 +220,7 @@
             <p class="muted">این فرم فقط برای نمایش ظاهر سایت است؛ اطلاعاتی ارسال یا ذخیره نمی‌شود.</p>
             <div class="form-grid">
               <div class="form-field"><label for="contact-name">نام</label><input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="نام شما"></div>
-              <div class="form-field"><label for="contact-phone">شماره موبایل</label><input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="۰۹۱۲۱۲۳۴۵۶۷"></div>
+              <div class="form-field"><label for="contact-phone">شماره موبایل</label><input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="شماره موبایل خود را وارد کنید"></div>
               <div class="form-field"><label for="contact-message">پیام</label><textarea id="contact-message" name="message" required placeholder="پیام خود را بنویسید"></textarea></div>
               <button class="btn btn-primary" type="submit">ارسال پیام نمایشی <span aria-hidden="true">←</span></button>
               <p class="form-message" role="status" aria-live="polite"></p>
@@ -227,14 +228,16 @@
           </form>
           <div class="contact-aside">
             <div class="info-grid">
-              <article class="info-card"><span class="info-icon" aria-hidden="true">⌖</span><div><strong>نشانی نمونه</strong><span>اسلامشهر، نشانی نمایشی</span></div></article>
-              <article class="info-card"><span class="info-icon" aria-hidden="true">☎</span><div><strong>تلفن نمونه</strong><a class="latin-strong" href="tel:02100000000" dir="ltr">021-00000000</a></div></article>
-              <article class="info-card"><span class="info-icon" aria-hidden="true">◷</span><div><strong>ساعات فعالیت</strong><span>شنبه تا چهارشنبه، ۱۵ تا ۲۱</span></div></article>
-              <article class="info-card"><span class="info-icon" aria-hidden="true">◎</span><div><strong>اینستاگرام نمونه</strong><span dir="ltr" class="latin">chess.placeholder</span></div></article>
+              <article class="info-card info-card-address"><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>نشانی</strong><span>اسلامشهر، خیابان صیاد شیرازی (خیابان دانشگاه)، کوچه ثبت احوال، طبقه اول استخر آتش‌نشانی، هیئت و خانه شطرنج اسلامشهر</span></div></article>
+              <a class="info-card" href="tel:+982156353085" aria-label="تماس با تلفن ثابت ۰۲۱-۵۶۳۵۳۰۸۵"><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></span><div><strong>تلفن ثابت</strong><span class="latin-strong" dir="ltr">۰۲۱-۵۶۳۵۳۰۸۵</span></div></a>
+              <a class="info-card" href="tel:+989388284021" aria-label="تماس با موبایل ۰۹۳۸-۸۲۸-۴۰۲۱"><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></span><div><strong>موبایل</strong><span class="latin-strong" dir="ltr">۰۹۳۸-۸۲۸-۴۰۲۱</span></div></a>
+              <article class="info-card"><span class="info-icon" aria-hidden="true">◷</span><div><strong>ساعات فعالیت (نیازمند تأیید)</strong><span>شنبه تا چهارشنبه، ۱۵ تا ۲۱</span></div></article>
+              <a class="info-card" href="https://www.instagram.com/khanehshatranj.eslamshar/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده اینستاگرام خانه شطرنج اسلامشهر، @khanehshatranj.eslamshar"><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></span><div><strong>اینستاگرام</strong><span dir="ltr" class="latin">@khanehshatranj.eslamshar</span></div></a>
+              <a class="info-card" href="https://eitaa.com/sh_56353085ch" target="_blank" rel="noopener noreferrer" aria-label="مشاهده صفحه ایتا، sh_56353085ch"><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><div><strong>ایتا</strong><span dir="ltr" class="latin">sh_56353085ch</span></div></a>
             </div>
-            <div class="map-placeholder" role="img" aria-label="جایگاه نمایشی نقشه‌ی اسلامشهر">
-              <span class="map-pin" aria-hidden="true">⌖</span><strong>نقشه‌ی نمایشی</strong><span>محدوده‌ی نمونه‌ی اسلامشهر</span>
-            </div>
+            <a class="map-placeholder" href="https://maps.app.goo.gl/RSxMWTPQthohjV3t6" target="_blank" rel="noopener noreferrer" aria-label="مشاهده موقعیت خانه شطرنج اسلامشهر روی نقشه">
+              <span class="map-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><strong>مشاهده روی نقشه</strong>
+            </a>
           </div>
         </div>
       </div>
@@ -244,16 +247,26 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">♞</span><span>خانه شطرنج اسلامشهر<small>فکر کن، حرکت کن، بدرخش</small></span></a>
+      <div class="footer-contact">
+        <address class="footer-address">اسلامشهر، خیابان صیاد شیرازی (خیابان دانشگاه)، کوچه ثبت احوال، طبقه اول استخر آتش‌نشانی، هیئت و خانه شطرنج اسلامشهر</address>
+        <div class="footer-phones">
+          <a class="footer-phone" href="tel:+982156353085" aria-label="تماس با تلفن ثابت ۰۲۱-۵۶۳۵۳۰۸۵"><span>تلفن ثابت</span><span dir="ltr" class="latin">۰۲۱-۵۶۳۵۳۰۸۵</span></a>
+          <a class="footer-phone" href="tel:+989388284021" aria-label="تماس با موبایل ۰۹۳۸-۸۲۸-۴۰۲۱"><span>موبایل</span><span dir="ltr" class="latin">۰۹۳۸-۸۲۸-۴۰۲۱</span></a>
+        </div>
+      </div>
       <nav class="footer-links" aria-label="پیوندهای پایین صفحه">
         <a href="#about">درباره ما</a><a href="#classes">کلاس‌ها</a><a href="#news">اخبار</a><a href="#gallery">گالری</a><a href="#contact">تماس با ما</a>
       </nav>
-      <a class="footer-phone latin" href="tel:02100000000" dir="ltr">021-00000000</a>
+      <nav class="footer-social" aria-label="شبکه‌های اجتماعی">
+        <a href="https://www.instagram.com/khanehshatranj.eslamshar/" target="_blank" rel="noopener noreferrer" aria-label="مشاهده اینستاگرام خانه شطرنج اسلامشهر، @khanehshatranj.eslamshar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg><span dir="ltr" class="latin">@khanehshatranj.eslamshar</span></a>
+        <a href="https://eitaa.com/sh_56353085ch" target="_blank" rel="noopener noreferrer" aria-label="مشاهده صفحه ایتا، sh_56353085ch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span dir="ltr" class="latin">sh_56353085ch</span></a>
+      </nav>
       <p class="copyright">© ۱۴۰۵ خانه شطرنج اسلامشهر — نسخه‌ی نمایشی</p>
     </div>
   </footer>
 
   <nav class="mobile-actions" aria-label="دسترسی سریع">
-    <a href="tel:02100000000"><span aria-hidden="true">☎</span> تماس</a>
+    <a href="tel:+989388284021"><span aria-hidden="true">☎</span> تماس</a>
     <a href="#contact"><span aria-hidden="true">♙</span> ثبت‌نام</a>
     <a href="#gallery"><span aria-hidden="true">♞</span> گالری</a>
   </nav>
