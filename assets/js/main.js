@@ -2,20 +2,86 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
+  const menuOverlay = document.querySelector('[data-menu-overlay]');
+  const desktopNavigation = window.matchMedia('(min-width: 901px)');
+  let menuWasOpen = false;
+  let previousBodyOverflow = '';
 
   const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 
-  menuToggle?.addEventListener('click', () => {
-    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!expanded));
-    nav?.classList.toggle('open', !expanded);
-  });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  const syncNavigationMode = () => {
+    if (desktopNavigation.matches) {
+      nav?.setAttribute('aria-hidden', 'false');
+      menuOverlay?.classList.remove('open');
+      menuOverlay?.setAttribute('aria-hidden', 'true');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+      nav?.classList.remove('open');
+      previousBodyOverflow = '';
+    } else if (menuToggle?.getAttribute('aria-expanded') !== 'true') {
+      nav?.setAttribute('aria-hidden', 'true');
+    }
+  };
+  const closeMenu = (returnFocus = true) => {
+    if (!nav || !menuToggle) return;
     nav.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
+    nav.setAttribute('aria-hidden', 'true');
+    menuOverlay?.classList.remove('open');
+    menuOverlay?.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'باز کردن منو');
+    document.body.classList.remove('menu-open');
+    document.body.style.overflow = previousBodyOverflow;
+    previousBodyOverflow = '';
+    if (returnFocus && menuWasOpen) menuToggle.focus();
+    menuWasOpen = false;
+  };
+  const openMenu = () => {
+    if (!nav || !menuToggle || desktopNavigation.matches) return;
+    menuWasOpen = true;
+    previousBodyOverflow = document.body.style.overflow;
+    nav.classList.add('open');
+    nav.setAttribute('aria-hidden', 'false');
+    menuOverlay?.classList.add('open');
+    menuOverlay?.setAttribute('aria-hidden', 'false');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'بستن منو');
+    document.body.classList.add('menu-open');
+    document.body.style.overflow = 'hidden';
+    nav.querySelector('a')?.focus({ preventScroll: true });
+  };
+  syncNavigationMode();
+  desktopNavigation.addEventListener?.('change', syncNavigationMode);
+  menuToggle?.addEventListener('click', () => {
+    if (menuToggle.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
+  });
+  menuOverlay?.addEventListener('click', () => closeMenu());
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    if (!desktopNavigation.matches) closeMenu();
   }));
+  document.addEventListener('keydown', event => {
+    if (menuToggle?.getAttribute('aria-expanded') !== 'true' || desktopNavigation.matches || !nav) return;
+    if (event.key === 'Escape') {
+      closeMenu();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...nav.querySelectorAll('a[href],button:not([disabled])')]
+      .filter(element => element.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -109,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      galleryItems.find(item => item.contains(document.activeElement))?.focus();
     };
     galleryItems.forEach(item => item.addEventListener('click', () => {
       const visibleItems = galleryItems.filter(visibleItem => !visibleItem.hidden);
@@ -118,6 +185,21 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => open(currentIndex - 1));
     lightbox.querySelector('.lightbox-next')?.addEventListener('click', () => open(currentIndex + 1));
     lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+    let touchStart = null;
+    lightbox.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1
+        ? { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY }
+        : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', event => {
+      if (!touchStart || event.changedTouches.length !== 1) return;
+      const deltaX = event.changedTouches[0].clientX - touchStart.x;
+      const deltaY = event.changedTouches[0].clientY - touchStart.y;
+      if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        open(currentIndex + (deltaX < 0 ? 1 : -1));
+      }
+      touchStart = null;
+    }, { passive: true });
     document.addEventListener('keydown', event => {
       if (!lightbox.classList.contains('open')) return;
       if (event.key === 'Escape') close();
