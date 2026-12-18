@@ -4,8 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
   const menuOverlay = document.querySelector('[data-menu-overlay]');
+  const drawerClose = document.querySelector('.drawer-close');
   const desktopNavigation = window.matchMedia('(min-width: 901px)');
-  const navLinks = [...document.querySelectorAll('.nav-links > a[href^="#"]')];
+  const navLinks = [...document.querySelectorAll('.drawer-menu > a[href^="#"]')];
   const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = navLinks
     .map(link => document.querySelector(link.getAttribute('href')))
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.setAttribute('aria-label', 'بستن منو');
     document.body.classList.add('menu-open');
     document.body.style.overflow = 'hidden';
-    nav.querySelector('a')?.focus({ preventScroll: true });
+    drawerClose?.focus({ preventScroll: true });
   };
   const syncNavigationMode = () => {
     if (desktopNavigation.matches) {
@@ -95,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (menuToggle.getAttribute('aria-expanded') === 'true') closeMenu();
     else openMenu();
   });
+  drawerClose?.addEventListener('click', () => closeMenu());
   menuOverlay?.addEventListener('click', () => closeMenu());
   navAnchors.forEach(link => link.addEventListener('click', event => {
     if (desktopNavigation.matches) return;
